@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FVT - Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <style>
+    /* Scrollable table para muchos registros */
+    #listContainer table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    #listContainer th, #listContainer td { padding: 6px 8px; border: 1px solid #e6e3fb; text-align: left; }
+    #listContainer th { background: var(--lila-2); color: white; }
+    #listContainer td button { margin: 0; padding: 4px 8px; font-size: 12px; }
+    #listContainer { max-height: 400px; overflow-y: auto; }
+    @media(max-width:600px){
+      #listContainer table, #listContainer thead, #listContainer tbody, #listContainer th, #listContainer td, #listContainer tr {
+        display: block;
+      }
+      #listContainer tr { margin-bottom: 10px; border-bottom: 1px solid #ccc; }
+      #listContainer td { text-align: right; padding-left: 50%; position: relative; }
+      #listContainer td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 8px;
+        width: 45%;
+        font-weight: bold;
+        text-align: left;
+      }
+      #listContainer th { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>FVT - Panel</h1>
+    <nav>
+      <button id="logout" class="btn secondary">Cerrar sesión</button>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>Escáner QR</h2>
+      <p>Escanea el QR para marcar como <strong>Entregado</strong>.</p>
+      <div id="reader" style="width:100%;max-width:480px;"></div>
+      <div id="scanResult" class="hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Listado y Export</h2>
+      <div class="row">
+        <button id="refreshList" class="btn">Refrescar lista</button>
+        <button id="exportCSV" class="btn secondary">Exportar CSV</button>
+        <button id="exportXLSX" class="btn">Exportar XLSX</button>
+        <label class="filebtn">Subir Excel/CSV
+          <input id="csvFile" type="file" accept=".csv,.xlsx" style="display:none" />
+        </label>
+      </div>
+      <div id="listContainer"></div>
+    </section>
+  </main>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

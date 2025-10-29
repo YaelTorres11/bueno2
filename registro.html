@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FVT - Registro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><h1>FVT</h1></header>
+  <main class="container single">
+    <section class="card">
+      <h2>Pre-registro</h2>
+      <p>Ingresa tu nombre y tu número de nómina. Se generará un QR único.</p>
+      <form id="regForm">
+        <label>Nombre completo
+          <input id="fullName" type="text" required placeholder="Ingresa nombre" />
+        </label>
+        <label>Número de nómina
+          <input id="userId" type="text" required placeholder="Ingresa número" />
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">Registrar y generar QR</button>
+          <button type="button" id="downloadAllCSV" class="btn secondary hidden">Exportar (solo admin)</button>
+        </div>
+      </form>
+
+      <div id="result" class="hidden card small">
+        <h3>Registro creado</h3>
+        <div id="qrcode"></div>
+        <p>Código: <strong id="codeValue"></strong></p>
+        <p id="noteCapture">Toma captura del QR o descarga la imagen.</p>
+        <div class="row">
+          <button id="downloadQR" class="btn">Descargar imagen del QR</button>
+          <button id="okHome" class="btn secondary">Ir al inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>

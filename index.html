@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FVT - Inicio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <header class="topbar"><h1>FVT</h1></header>
+  <main class="container single">
+    <section class="card">
+      <h2>Acceso administrador</h2>
+      <p>Inicia sesión con tu cuenta de administrador.</p>
+      <label>Correo
+        <input type="email" id="adminEmail" placeholder="correo@ejemplo.com" />
+      </label>
+      <label>Contraseña
+        <input type="password" id="adminPass" placeholder="Contraseña" />
+      </label>
+      <div class="row">
+        <button id="adminLogin" class="btn">Iniciar sesión</button>
+        <button id="goRegister" class="btn secondary">Registrarme para recibir</button>
+      </div>
+      <div id="loginMsg" class="hidden"></div>
+    </section>
+  </main>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
